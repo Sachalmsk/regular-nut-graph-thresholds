@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,geometry,fancyhdr,microtype,hyperref}
+\geometry{top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt}
+\definecolor{sea}{HTML}{075D5B}
+\definecolor{ink}{HTML}{182F47}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Sharp cycle thresholds for regular nut graphs}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{sea}REGULAR NUT GRAPHS}\fancyhead[R]{\small\sffamily\color{sea}REVIEW DRAFT V2 \quad / \quad DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily For independent review}\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\raggedbottom
+\linespread{1.10}\selectfont
+\newcommand{\hd}[1]{\par{\color{ink}\Large\bfseries #1}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ok}{\mathcal A}
+\newcommand{\1}{\mathbf 1}
+\begin{document}
+{\LARGE\bfseries\color{ink}Sharp cycle thresholds for regular nut graphs\par}
+{\sffamily\color{sea}Computer-assisted proof proposed for independent review \quad / \quad 27 December 2026}
+\sub{1. Statement and scope}
+A nut graph is a finite simple undirected graph on at least two vertices whose adjacency matrix has nullity one, with a generator having no zero coordinate. We call such a vector full. All kernels are over the rationals or complex numbers unless specified. Write $\ok_d(n,m)$ for the existence of a $d$-regular nut admitting an automorphism with $n$ cycles of common length $m$. The graph has $nm$ vertices. We use $n$ for the cycle count denoted by $\ell$ in [1]. The cycles of the automorphism are the orbits of the subgroup it generates. For $m=1$ we use the identity.
+\par Let $T(d)$ be the least positive integer $L$ for which every $n\ge L$ and every $m\ge1$ satisfy
+\[
+              \ok_d(n,m)\quad\Longleftrightarrow\quad dnm\ \text{is even}.
+\]
+Parity is necessary by counting ends of edges. Problem 17 of [1] asks for all admissible lengths at each given degree and cycle count.
+\sub{Main theorem}
+For $d\ge13$ and $n\ge d+4$, the parity condition is sufficient with exactly one exception,
+\[
+                    (d,n,m)=(14,18,1).
+\]
+In particular
+\[
+ \boxed{\quad T(14)=19,\qquad T(d)=d+4\quad(d\ge13,\ d\ne14).\quad}
+\]
+For the lower degrees the corresponding thresholds are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$d$&3&4&5&6&7&8&9&10&11&12\\\midrule
+$T(d)$&17&14&9&12&11&14&15&15&15&16\\\bottomrule
+\end{tabular}
+\end{center}
+For degrees one and two no such finite threshold exists. The statements leave the length sets below threshold in general undetermined.
+\sub{Consequence for ordinary graphs}
+For $d\ge13$ an ordinary $d$-regular nut of order $n$ exists exactly when $nd$ is even, $n\ge d+4$ and $(d,n)\ne(14,18)$. Together with the published small degrees [2] this would give a positive answer to Question 6 of [3] on finiteness of the missing admissible orders at each fixed degree above two.
+\sub{Structure of the proof}
+Pages 2--3 transfer ordinary graphs to cyclic automorphisms. Pages 4--8 prove the ordinary existence statement by constructions and finite certificates. Pages 9--10 prove the obstructions and deal with the exceptional pair. Page 11 handles small degrees. Page 12 lists sources. Pages 13--14 provide tests for reviewers.
+\par\small\textit{Status.} AI-assisted research draft. The positive and negative finite checks are part of the proof. No priority, external validation or complete formal verification is claimed.
+\newpage
+\hd{2. A single edge supplies every length}
+\textbf{Lemma.} Let $Q$ be a symmetric binary matrix of size $n$ with one full null line. Write $E$ for its set of off-diagonal ones, taking each unordered pair once. If $|E|>n-1$, some edge $ij$ has the following property. Replacing $Q_{ij},Q_{ji}$ by $z,z^{-1}$ gives an invertible matrix for every $|z|=1$, $z\ne1$. Diagonal units are allowed.
+\sub{A weighted Laplacian}
+Choose a real full generator $v$, and put $U=\operatorname{diag}(v)$, $B=UQU$. Then $B\mathbf1=0$ and $B$ has nullity one. For each unordered edge $e=ij$ let $w_e=-v_i v_j$ and $b_e=e_i-e_j$, where $e_i$ are coordinate vectors. The off-diagonal entries and zero row sums give
+\[
+ B=\sum_{e\in E}w_e b_e b_e^{\mathsf T}.
+\]
+The weights can have either sign. Every principal cofactor of $B$ has the same nonzero value $\tau$, since its adjugate is a nonzero multiple of $\mathbf1\mathbf1^{\mathsf T}$.
+\par Regard a fixed principal cofactor as a polynomial $F$ of independent edge weights. This polynomial is homogeneous of degree $n-1$ and affine in each weight separately. Indeed each summand of the matrix has rank one, so two columns taken from the same summand give zero determinant. Write $\tau_e$ for the value with the weight at $e$ set to zero. Then
+\[
+   \sum_{e\in E}\tau_e
+     =|E|\tau-\sum_{e\in E} w_e\partial_e F
+     =(|E|-n+1)\tau\ne0.
+\]
+The last equality follows term by term on monomials. The terms may cancel in part. Choose $e=ij$ with $\tau_e\ne0$.
+\sub{Inserting a phase}
+Put $B_0=B-w_e b_e b_e^{\mathsf T}$. It still has zero row sums, and $\operatorname{adj} B_0=\tau_e\mathbf1\mathbf1^{\mathsf T}$. If $Q(z)$ is the indicated replacement, then
+\[
+ UQ(z)U=B_0+w_e(e_i-z^{-1}e_j)(e_i-z e_j)^{\mathsf T}.
+\]
+The rank-one determinant identity therefore gives
+\[
+     \det(UQ(z)U)=w_e\tau_e(2-z-z^{-1}).
+\]
+All factors except the last are nonzero and the last vanishes only at $z=1$. This proves the lemma. Equivalently, one can test edges by evaluating $\det Q(-1)$ until a nonzero value occurs.
+\sub{Why the edge matters}
+The choice is existential. For the degree-five matrix of size 15 on page 13, using zero-based indices, the determinant of $Q(-1)$ is zero on $(0,1)$ and $-64$ on $(0,2)$. Only the second choice works among those two.
+\sub{Applicability}
+For ordinary $d$-regular nuts with $d\ge3$ we have $|E|=nd/2>n-1$. For a matrix with all diagonal entries one and row sum $d\ge3$, we have $|E|=n(d-1)/2\ge n$. Even an arbitrary subset of diagonal units leaves at least this many off-diagonal pairs.
+\newpage
+\hd{3. From binary matrices to graph symmetries}
+Let $Q$ satisfy page 2 and have all row sums $d$. Take a positive integer $m$, requiring it to be even if any diagonal unit is present. Use vertices $(i,a)$ with $a\in\Z/m\Z$ and the permutation $(i,a)\mapsto(i,a+1)$. Put $h=0$ for an ordinary adjacency matrix and $h=m/2$ if there are diagonal units.
+\sub{Construction}
+Choose the edge on page 2. Orient each off-diagonal pair once. An oriented pair $ij$ is replaced by all edges
+\[
+                  (i,a)(j,a+h+\delta_{ij}),\qquad a\in\Z/m\Z,
+\]
+where $\delta_{ij}$ is one on the chosen pair and zero otherwise. At each diagonal unit add the matching $a\leftrightarrow a+h$ in that fibre, counting each undirected edge once. Different pairs use different fibre pairs, and within a fibre the only possible edges form a fixed-point-free matching. Thus the graph is simple. Row sums give degree $d$. The prescribed permutation is an automorphism. Even at $m=2$, a resulting shift of zero on the chosen pair connects distinct fibres.
+\par For every root $z^m=1$, adjacency on functions $(i,a)\mapsto f_i z^a$ acts by $z^hQ(z)$. This uses $z^h=z^{-h}$, including on all ordinary edges. In particular a half-turn is added to \emph{every} off-diagonal shift when diagonal units occur. The sign is a common scalar. The $m$ character spaces give a direct sum by Fourier inversion. Only the block at one is singular and its kernel vector lifts to a full vector constant on each fibre.
+\par At $m=2$ the nontrivial block is $-Q(-1)$ when diagonal units occur. Shifting only the diagonal units by a half-turn, while retaining the extra unit on the chosen edge, would instead give $Q(-1)-2\operatorname{diag}(Q_{00},\ldots,Q_{n-1,n-1})$. Page 13 shows that this distinction can change the nullity.
+\sub{The two parity cases}
+Assume the ordinary existence theorem on page 1, proved below. Let $d\ge13$, $n\ge d+4$, and put $k=n-d$.
+\begin{itemize}
+\item If $dn$ is even and $(d,n)\ne(14,18)$, an ordinary nut of degree $d$ on $n$ vertices gives all lengths by this construction.
+\item If $dn$ is odd, $d,n$ are both odd, $k$ is even and $m$ must be even. Take an ordinary nut of degree $k$ on $n$ vertices with adjacency $A$. For $k\ge14$ the ordinary theorem applies since $n-k=d\ge13$, excluding its one exceptional pair. For $k=4,6,8,10,12$ use the auxiliary seeds on page 5.
+\end{itemize}
+In the second case take $Q=J_n-A$, with $J_n$ the all-ones matrix. It has all diagonal entries one and degree $d$. Both matrices have a nonzero row sum and are symmetric, so their kernels are in the zero-sum subspace. There $Q=-A$, giving the same full null line. The construction now works for every even $m$.
+\par The ordinary theorem uses no lifting statement, so applying it a second time with degree $k$ involves no circularity. Page 10 handles the pair $(14,18)$ separately.
+\newpage
+\hd{4. Increasing the degree at fixed gap}
+In the ordinary existence proof write $k=n-d$. We begin with $4\le k\le13$. It is convenient to work with $C=J_n-A$, a symmetric binary matrix with diagonal one, row sum $k$ and one full null line. Passing back to $J_n-C$ gives an ordinary adjacency matrix with the same kernel by page 3.
+\sub{An insertion using two independent coordinates}
+Let $D$ be a symmetric binary matrix on $L$ indices with diagonal one and row sum $k$. Suppose $D_{ab}=1$ for distinct $a,b$ and
+\[
+   \ker D\longrightarrow\Q^2,\qquad w\longmapsto(w_a,w_b)
+\]
+is an isomorphism. Take $C\oplus D$ on disjoint sets. Choose an off-diagonal one $uv$ in $C$. Remove the symmetric pairs $uv,ab$ and insert $ua,vb$. No diagonal entry or row sum changes. Denote the result by $C'$.
+\par Writing a null vector as $(x,y)$, the equations in the new part give
+\[
+      Dy+e_a(x_u-y_b)+e_b(x_v-y_a)=0.
+\]
+Taking inner products with $\ker D$ forces $y_b=x_u$, $y_a=x_v$. The corrections $e_u(y_a-x_v)+e_v(y_b-x_u)$ in the old part thus vanish and $Cx=0$. Conversely every $x\in\ker C$ extends uniquely by choosing the corresponding $y\in\ker D$. The dimension remains one. We need the extension to be full.
+\sub{Three extension rules}
+In all the matrices on page 5 we use $a=0$, $b=1$. Put $s=x_v$ and $t=x_u$. The following lists give all coordinates of $y$, in order.
+\begin{itemize}
+\item At $k=4$ the list is
+\[
+ (s,t,-(s+t)/2,-(s+t)/2,t,s,-(s+t)/2,-(s+t)/2).
+\]
+Choose $uv$ with $x_v+x_u\ne0$. Otherwise at any vertex $u$ the equation would read $(Cx)_u=(2-k)x_u\ne0$.
+\item For even $k\ge6$ repeat $(s,t,-s,-t)$ periodically. Every old edge works.
+\item For odd $k$ repeat $(s,t,t-s,-s,-t,s-t)$ periodically. Choose $uv$ with $x_v\ne x_u$. Otherwise $(Cx)_u=kx_u\ne0$.
+\end{itemize}
+The new edge $ua$ has the same two coordinate values as $uv$, so the process can be iterated. The order and ordinary degree increase by $L$ at each step. This argument uses a two-dimensional kernel only for the inserted matrix.
+\newpage
+\hd{5. The ten insertions and their starting graphs}
+For $k=4$ the eight rows of $D$ are, in order,
+\begin{center}\ttfamily
+11010001\quad 11100001\quad 01110100\quad 10111000\\
+00011110\quad 00101110\quad 00001111\quad 11000011.
+\end{center}
+For every other row of the table, take the circulant on $\Z/L\Z$ with shifts zero and $\pm j$ for $j\in S$. When $k$ is even also take the shift $L/2$ once. The last column gives the principal minor obtained by deleting indices zero and one.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}\toprule
+$k$&$L$&$S$&Minor\\\midrule
+4&8&specified above&4\\
+5&12&1, 3&$-5$\\
+6&8&1, 2&3\\
+7&12&1, 2, 4&7\\
+8&12&1, 2, 4&8\\
+9&24&1, 3, 6, 9&$-81$\\
+10&12&1, 2, 3, 4&5\\
+11&18&1, 2, 3, 4, 6&11\\
+12&16&1, 2, 3, 5, 7&$-192$\\
+13&18&1, 2, 3, 4, 5, 7&$-13$\\\bottomrule
+\end{tabular}
+\end{center}
+Substitution of the two sequences at $(s,t)=(1,0),(0,1)$ on page 4 gives zero. The nonzero minor bounds the nullity by two, proving the required isomorphism. The file \texttt{checks/coverage.py} checks these identities and minors with integer arithmetic.
+\sub{Residues for the ordinary theorem}
+The condition $dn$ even allows only even $d$ for even $k$, and either parity for odd $k$. At $k=4$ start with $d_0=16$, leaving $d=14$ to page 9. At $k=6,8,10,12$ start with $d_0=14$. At odd $k$ use both starts $d_0=13,14$. For each start take every degree
+\[
+               d_0,\ d_0+2,\ \ldots,\ d_0+L-2.
+\]
+These 112 ordinary adjacency matrices of order $d+k$ occur in \texttt{data/small.txt}. Page 12 describes their exact certification. They give each required residue modulo $L$. Repeated insertion proves ordinary existence for this entire range.
+\sub{Auxiliary ordinary graphs for page 3}
+For each $r=4,6,8,10,12$, the same file supplies $r$ starting graphs of degree $r$ and orders $r+13,r+15,\ldots,3r+11$. This gives 40 more matrices. The expansion on page 6 adds $2r$ vertices, so every odd order at least $r+13$ follows. The high-degree theorem thus needs no external small-order existence list.
+\newpage
+\hd{6. Two pairs for an induction}
+For the range $d\ge13$, $k=n-d\ge14$, $dn$ even, we prove the following stronger assertion by induction on $n$. An ordinary $d$-regular nut exists with two disjoint ordered quadruples of distinct vertices $(x,x',y,y')$ each satisfying
+\[
+           A(e_x-e_{x'})=e_y-e_{y'},\qquad A_{yy'}=0. \tag{1}
+\]
+Every null vector has equal coordinates at $y,y'$. We will use the two pairs separately in a path of groups. We require no equality between the values of the different pairs.
+\sub{The expansion}
+First recall the ordinary Fowler operation [3,4]. At a vertex $c$ with distinct neighbours $u_1,\ldots,u_d$, remove its incident edges. Add vertices $X_i,Y_i$ for each $i$. Insert $cX_i$, $Y_i u_i$, and all $X_i Y_j$ with $i\ne j$. The graph remains simple of degree $d$ and has $2d$ additional vertices.
+\par In the new kernel equations use vertex names for coordinates. They give
+\[
+       \sum X_i=0,\qquad c+\sum_{j\ne i}Y_j=0,\qquad
+       u_i+\sum_{j\ne i}X_j=0.
+\]
+Thus every $Y_i$ has a common value $w$, $c=-(d-1)w$ and $X_i=u_i$. Restoring $c$ to $w$ gives the old null vector. Conversely these equations specify an extension uniquely. This preserves nullity one and full support. The quadruples $(X_2,X_1,Y_1,Y_2)$ and $(X_4,X_3,Y_3,Y_4)$ give (1) when $d\ge4$.
+\sub{The large-gap case}
+If $k\ge2d+4$, the order $n-2d$ has gap $k-2d\ge4$. For gaps up to 13 use page 5. For larger gaps use the induction hypothesis. The only possible missing predecessor occurs for $(d,k)=(14,32)$. This is order $46$ with predecessor $46-28=18$. An explicit certificate with (1) is included in \texttt{data/main.txt} for this case. All other cases here follow by one expansion.
+\sub{Remaining range}
+It remains to handle $14\le k\le2d+3$. The next two pages combine smaller graphs of the stronger type, or supply finite initial examples. All recursive calls have strictly smaller orders and the same required degree and gap bounds. In particular no unproved assertion about small degrees enters this induction.
+\newpage
+\hd{7. Joining groups along a path}
+Let $F$ be a simple graph with a spanning path, on $q\ge2$ groups in path order. Choose sizes $b_i$ with sum $n$. Define local degrees and the matrix of the action on group constants by
+\[
+ r_i=d-\sum_{j\sim i} b_j,\qquad
+ P=\operatorname{diag}(r_i)+A(F)\operatorname{diag}(b_i).
+\]
+Assume that $P$ is invertible, $r_i\ge13$, $b_i-r_i\ge14$, and $b_i r_i$ is even for each $i$. By induction obtain the local graphs of page 6, writing $v_i$ for their full generators extended by zeros elsewhere.
+\sub{Before switching}
+Connect two groups completely whenever adjacent in $F$. All row sums are $d$. For a null vector the means in the groups satisfy $P\bar v=0$ by averaging the equations, so every mean vanishes. The cross terms vanish and the old kernel is precisely the span of the $v_i$, since each $v_i$ has sum zero.
+\sub{One exchange per path edge}
+Use one fresh quadruple at each end of each path edge. In two consecutive groups let the associated pairs be $a,a'$ and $b,b'$. Delete $ab,a'b'$ and insert $aa',bb'$. The resulting graph stays simple and regular. Only the $y$ vertices in (1) are touched. Differences of the columns at $x,x'$ are unaffected by the complete joins and by all exchanges.
+\par For any new null vector $z$, (1) therefore gives $z_a=z_{a'}=s$ and $z_b=z_{b'}=t$. The update on this vector is $s-t$ at each of $a,a'$ and $t-s$ at each of $b,b'$. Taking the inner product of the new equation with the old generator $v_i$ at the first end gives the contribution $2(v_i)_a(s-t)$ from this link. Its coefficient is nonzero. Starting at the first group in the path forces $s=t$ there. Induction along the path makes every link contribution vanish, even though a group's two pairs can have different values.
+\par Hence $z$ is in the old kernel. The coefficient of $v_1$ determines each next coefficient uniquely by equality across its link. Conversely these equalities ensure all updates vanish. A nonzero first coefficient gives nonzero coefficients throughout, proving a single full kernel line. One unused quadruple at each endpoint remains, proving (1).
+\par More explicitly, on the old kernel write $z=\sum c_i v_i$. Let $\alpha_i$ and $\beta_{i+1}$ be the nonzero entries of $v_i$ and $v_{i+1}$ on the two pairs used by link $i$. Its equation is
+\[
+  \alpha_i c_i-\beta_{i+1}c_{i+1}=0,\qquad 1\le i<q.
+\]
+Deleting the first column of this system leaves a triangular matrix with diagonal $-\beta_2,\ldots,-\beta_q$. These $q-1$ constraints are independent. If $F$ is a cycle, the closing edge is used only for the complete join. No exchange is made on that edge.
+\sub{When $k\le d-28$}
+Use $F=K_2$. Put $r_1=14$ for even $k$ and $13$ for odd $k$, $r_2=d-k-r_1$, $b_i=k+r_i$. These satisfy the hypotheses. Indeed $r_2\ge14$, both products are even, and $P=\mathbf1 b^{\mathsf T}-kI$ has eigenvalues $d,-k$. This reduces the rest to $2d-27\le n\le3d+3$.
+\newpage
+\hd{8. Cycles of groups and finite coverage}
+Take $F=C_q$ and let $b=n/q$. Write $n=2qa+s$ with $0\le s<2q$. Start all groups at $2a$, add two to the first $\lfloor s/2\rfloor$ and add one to the next if $s$ is odd. Then $|b_i-b|<2$. The only possible odd group has even-sized neighbours and, when $n$ is odd, $d$ is even. Thus $b_i r_i$ is always even.
+\sub{All $d\ge320$ in the remaining interval}
+Use $q=5,6,8$. The three closed intervals
+\[
+         q(d+20)/3\ \le n\le\ q(d-17)/2
+\]
+cover $[2d-27,3d+3]$. The first left endpoint is low enough for $d\ge181$. The first two intervals overlap for $d\ge165$, the last two for $d\ge313$, and the final right endpoint is high enough for $d\ge71$.
+\par Thus $r=d-2b\ge17$ and $b-r\ge20$. Rounding changes each local degree by less than four, and each local gap by less than six, giving the required integer bounds. The unrounded matrix $P_0=rI+b A(C_q)$ has no eigenvalue of absolute value below $\min(r,b-r)$. Indeed $2\cos(2\pi j/q)$ avoids $(-1,0)$ for these three $q$. Writing $\delta_i=b_i-b$, the diagonal error is $-\delta_{i-1}-\delta_{i+1}$ and both off-diagonal errors in column $i$ equal $\delta_i$. The maximum absolute row sum and column sum of $E=P-P_0$ are each below eight. Hence $\|E\|_2\le\sqrt{\|E\|_1\|E\|_\infty}<8$. As $P_0$ is symmetric with least singular value at least 17, $P$ remains invertible. Page 7 applies.
+\sub{Finite verification for $13\le d<320$}
+For every $14\le k\le2d+3$ satisfying parity, first use the supplied two-quadruple graph if present, then the two-group rule if applicable. Otherwise try $q=4,5,6,8,7$ in that order. Compute the integer matrix $P$ after rounding. Accept precisely when all local bounds and parities hold and $\det P\ne0$. This last test covers $q=7$ without requiring a spectral bound there. The exact counts from \texttt{checks/coverage.py} are
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Method & Cases & Method & Cases\\\midrule
+Direct certificate&4,933&$C_5$&15,997\\
+Two groups&29,051&$C_6$&16,231\\
+$C_4$&251&$C_8$&4,692\\
+$C_7$&2,905&Uncovered&0\\\bottomrule
+\end{tabular}
+\end{center}
+This accounts for 74,060 parameter pairs. Every group is smaller than the parent graph, including those using the certificate at the next step. With $(14,32)$ from page 6, the total number of two-quadruple certificates is 4,934. This closes the induction. In conjunction with page 5 it proves all ordinary existence claims.
+\newpage
+\hd{9. Why degree 14 is exceptional}
+\sub{Small ordinary orders}
+Let $A$ be the adjacency matrix at order $n$ and $H$ its simple complement, with adjacency $B$. For $n>d$ we have $\ker A=\ker(I+B)$, by the zero-sum argument on page 3. Simplicity rules out $n\le d$. At $d+1$ the complete graph is nonsingular. At $d+2$ the complement would be a perfect matching, giving $n/2$ null directions. At $d+3$ the complement is a disjoint union of cycles. Each contributes two dimensions to the $-1$ eigenspace of $B$ if its length is divisible by three, and zero otherwise, by the cycle eigenvalues. Nullity one is impossible. In particular $n=d+3$, $m=1$ always satisfies degree parity and proves $T(d)\ge d+4$ for the degrees under consideration.
+\sub{The cubic complement at order 18}
+For $d=14,n=18$, $H$ is cubic. If it were disconnected, a full kernel vector of $I+B$ would restrict to a nonzero kernel vector on each component, giving nullity greater than one. We therefore only need connected simple cubic graphs. Two finite checks were performed.
+\par The first program, \texttt{cubic18.cpp}, fills the strict upper triangle row by row. Consider a lexicographically maximal labelling, with a one preferred. The first neighbours of zero are $1,2,3$. Seen labels form a prefix, since a previously unseen label followed by a seen label could be interchanged to increase the string. Each row introduces a prefix of the remaining unseen labels. Connectivity ensures each later row already has at least one neighbour when reached, leaving at most two to choose.
+\par The search branches over all allowed choices respecting degree three. Its only additional label tests reject a string improved by interchanging two consecutive labels. For labels after the current row equal on all preceding rows, the earlier column cannot have zero and the later one have one. For the last two completed rows equal in columns before both, the first unequal bit to their right must favour the earlier row. The mutual edge is fixed by the swap. Thus every isomorphism class is represented. The search visits 4,119,550 completed labellings, allowing repetitions. None qualifies.
+\sub{Exact exclusion}
+Every row of $I+B$ has Euclidean norm two. Each minor of size $j$ is bounded by $2^j\le2^{18}<1\,000\,003$ in absolute value. Thus reduction modulo this prime preserves the vanishing of every minor, so both rank and support of any simple null line are exact. Indeed a coordinate of such a line is nonzero precisely when deleting its column leaves independent columns. Equal rows give a kernel vector supported on two vertices by symmetry. For a single full kernel line spanned by $v$, the adjugate would be a nonzero multiple of $vv^{\mathsf T}$ and in particular the first principal cofactor would be nonzero. The program solves with first coordinate one and tests all coordinates and the remaining equation.
+\newpage
+\hd{10. Cross-check and all nontrivial lengths}
+\sub{An independent cubic census}
+The second program, \texttt{cubic.cpp}, grows connected simple cubic graphs from $K_4$ by three operations. One subdivides two distinct edges and joins the two new vertices. Another replaces an edge by a diamond ($K_4$ with an edge deleted), attaching its ends to the old endpoints. The third subdivides one edge, joining the new vertex to a further vertex attached to both ends of a fresh diamond. The complete inverse reduction proof, including bridges and overlapping triangles, is in \texttt{checks/Census.md}. Candidates are discarded as duplicates only upon finding an explicit isomorphism.
+\par This produces 41,301 connected cubic isomorphism classes of order 18. The class total agrees with [5]. That reference does not supply the kernel test. The count by nullity of $I+B$ is
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Nullity&0&1&2&3&4\\\midrule
+Classes&26,262&11,099&3,233&587&120\\\bottomrule
+\end{tabular}
+\end{center}
+The largest support among the 11,099 one-dimensional kernels is 16. Thus the obstruction at $m=1$ is confirmed. This calculation uses the same elementary minor bound, with independent generation and elimination algorithms.
+\sub{The exceptional pair for $m\ge2$}
+The file \texttt{data/exception.txt} gives a symmetric nonnegative matrix $Q$ of size 18 with zero diagonal and row sum 14. Its only entry above one in the strict upper triangle is $Q_{01}=2$. Its first principal cofactor is $-56$, and the following full vector is in its kernel.
+\[
+ (1,-1,-1,2,1,1,-2,-2,1,-2,2,3,-1,-3,-3,-1,2,3)^{\mathsf T}.
+\]
+For a direct check, here are all rows of $Q$, indexed from zero.
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}rl@{\qquad}rl@{\qquad}rl@{}}
+0 & 021101011111101101 & 6 & 011111011010111111 & 12 & 101111111111011010\\
+1 & 200111111101011101 & 7 & 111011101110110111 & 13 & 011110110111101111\\
+2 & 100100111111111111 & 8 & 111111110111101010 & 14 & 111111101101110110\\
+3 & 111011101001111111 & 9 & 111011011011111101 & 15 & 111101110111011011\\
+4 & 010101111111111011 & 10 & 101011111101110111 & 16 & 001111111011111101\\
+5 & 110110111110101111 & 11 & 111110001110111111 & 17 & 111111110111010110\\
+\end{tabular}
+\end{center}
+Replace the double entry and its transpose by $1+z$ and $1+z^{-1}$. All other entries are fixed. The determinant is affine in $t=z+z^{-1}$ since each variable entry occurs at most once in a determinant term and transposition interchanges them. At $z=1$ the determinant is zero, and at $z=-1$ it is $-320$. Thus
+\[
+                      \det Q(z)=80(t-2).
+\]
+Use shifts zero and one on the double pair and zero on the other pairs. These matchings are distinct for every $m\ge2$. Only the trivial character is singular, and its kernel vector is full. Consequently
+\[
+                \{m\ge1:\ok_{14}(18,m)\}=\{2,3,4,\ldots\}.
+\]
+Combining pages 3--10 proves the high-degree theorem, including minimality of 19 in degree 14. The ordinary classification on page 1 follows as well.
+\newpage
+\hd{11. The thresholds from degree 3 through 12}
+We use the ordinary order lists collected in [2, Theorems 2--4]. The table shows the last order $b$ satisfying degree parity for which the ordinary graph is absent. All larger orders satisfying parity occur. Each missing order gives $T(d)\ge b+1$ by taking the identity.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$d$&3&4&5&6&7&8&9&10&11&12\\\midrule
+$b$&16&13&8&11&10&13&14&14&14&15\\
+$b+1$&17&14&9&12&11&14&15&15&15&16\\\bottomrule
+\end{tabular}
+\end{center}
+Whenever $dn$ is even and $n>b$, the ordinary nut supplies every length by pages 2--3. The only remaining cases have $d$ and $n$ odd and $m$ even.
+\sub{Thirty-five starting matrices}
+For each odd degree in the table use the $d$ odd sizes
+\[
+                n=b+1,b+3,\ldots,b+2d-1.
+\]
+The file \texttt{data/low.txt} supplies symmetric matrices with row sum $d$, full integer kernel vector and nonzero first principal cofactor. Every diagonal entry is zero or one. Thirty-three matrices are binary and are covered by pages 2--3. For $(d,n)=(3,19)$ and $(5,9)$ the matrices are binary except for a double pair at $0,1$. Use $h=m/2$ on all single entries and $h,h+1$ on that pair. Factoring out the common scalar $z^h$ gives the determinant test of page 10. The cofactors are $12,-20$, respectively, and the determinants after removing the double pair are $-16,-36$. Thus each determinant is a nonzero multiple of $t-2$. The matchings remain distinct at length two.
+\sub{Simultaneous expansion}
+Starting from each graph at length $m$, expand one entire cycle of the chosen permutation by the operation on page 6. Order the incidences at one centre and translate the order. For an old edge between selected centres replace both endpoints by the corresponding new $Y$ vertices. This works even for an edge reversed by a half-turn, because its two oriented incidences are distinct. All new vertices are distinct, the graph stays simple and regular, and the translation acquires $2d$ additional cycles of length $m$.
+\par The calculation on page 6 holds simultaneously. In a $Y_i$ equation, if the old neighbour was a second selected centre, use the common $Y$ value at that centre. Restoring those common values at every centre recovers exactly the old kernel, with unique full extension. This proves all larger odd cycle counts by residue classes modulo $2d$. It also finishes the table. At degree one the adjacency is invertible, while a degree-two graph is a union of cycles, each contributing zero or two kernel dimensions.
+\newpage
+\hd{12. Verification record and references}
+\sub{Reproducing the finite parts}
+Run \texttt{sh check.sh} at the archive root with Python 3.10 or later and a C++17 compiler. The proof checks need only the standard libraries. NumPy enables additional examples. Assertions must remain enabled.
+\par In \texttt{main.txt} and \texttt{small.txt} each line gives $d,k$, a flag, the $n=d+k$ integer coordinates and the upper triangle of the ordinary adjacency matrix including its diagonal in row order. Flag 2 requires (1) at zero-based quadruples $(0,1,2,3)$ and $(4,5,6,7)$. Flag 0 carries no such requirement.
+\par The first verifier reads rows, checks the degree and zero diagonal, multiplies by the full vector in integer arithmetic, and verifies a nonzero first principal cofactor modulo $1\,000\,003$. The second reconstructs by a separate indexing formula, checks the same hypotheses, and verifies the last principal cofactor modulo $2^{31}-1$. Both check (1) when required. For existence, a nonzero modular value suffices because the cofactor is an integer. Both implementations check primality and use bounded integer operations. All 5,086 records pass.
+\par The coverage verifier checks the sets of input keys, the ten insertion matrices and their exact minors, the exceptional quotient, and the coverage counts on page 8. The two cubic programs have separate proof notes in the archive. The low-degree verifier checks all 35 extra matrices over the integers and reconstructs each graph at $m=2$. These checks are finite parts of the argument. Extending to infinitely many parameters uses the mathematical constructions above.
+\sub{Scope and attribution}
+Our notation prescribes one automorphism. It does not impose that its cycles are the orbits of the full automorphism group. The proposed result determines the threshold for each $d\ge3$. It leaves Conjecture 16 of [1] on cubic graphs with eight equal cycles unresolved. A separate public repository [6] treats ordinary degree 13. It is not used in the proof. No priority claim is made.
+\par In the notation of Question 6 in [3], the proposed ordinary result gives for $d\ge13$
+\[
+ A(d)\setminus N(d)
+ =\{d+1,d+3\}\ \cup\ \{d+2:2\mid d\}\ \cup\ \{18:d=14\}.
+\]
+Here $A(d)$ comprises orders above $d$ allowed by parity and $N(d)$ comprises ordinary nut orders.
+\sub{References}
+\small
+[1] N. Ba\v{s}i\'c and I. Damnjanovi\'c. \emph{On cubic polycirculant nut graphs}. \href{https://arxiv.org/pdf/2411.16904\#page=19}{Preprint, Problem 17}, published in 2025, \href{https://doi.org/10.1007/s40314-025-03218-7}{section 7}.
+\par [2] N. Ba\v{s}i\'c, I. Damnjanovi\'c and P. W. Fowler. \emph{On the degrees of regular nut graphs and Cayley nut graphs}. \href{https://arxiv.org/pdf/2410.14063\#page=2}{Theorems 2--4 and original references for degrees 3--12}, \href{https://doi.org/10.26493/1855-3974.3641.49c}{published version}.
+\par [3] P. W. Fowler, J. B. Gauci, J. Goedgebeur, T. Pisanski and I. Sciriha. \emph{Existence of regular nut graphs for degree at most 11}. Discuss. Math. Graph Theory 40 (2020), 533--557. \href{https://backoffice.biblio.ugent.be/download/8646840/8646841\#page=4}{Question 6 and Lemma 8}.
+\par [4] N. Ba\v{s}i\'c, P. W. Fowler and T. Pisanski. \emph{Vertex and edge orbits in nut graphs}. Electron. J. Combin. 31(2), P2.38 (2024). \href{https://emis.de/ft/35561\#page=28}{Proposition 29}. Page 11 gives the argument for the chosen cyclic subgroup.
+\par [5] G. Brinkmann, J. Goedgebeur and N. Van Cleemput. \emph{The history of the generation of cubic graphs} (2013). \href{https://caagt.ugent.be/jgoedgeb/paper-cubic_graphs_survey.pdf\#page=2}{Table 1, p.~68}.
+\par [6] BIOSxDELIRIUM. \href{https://github.com/BIOSxDELIRIUM/records-and-proofs/blob/6c35a3939ffb0d24b64f91e5224d8ed5db235144/nut-graphs-13/README.md}{Degree 13 repository, revision 6c35a39}, December 2026. Non-refereed.
+\newpage
+\normalsize
+\hd{A. Two ways to break a lift}
+\textit{Supplement for independent review.} The examples below distinguish two necessary precautions in the argument. They test stronger or altered claims. Neither is used to prove existence in the infinite range.
+\sub{Test inputs}
+These are the two binary quotients from \texttt{data/low.txt}, in full row form. Indices start at zero. Each has a single full null line, as can be checked by rational elimination.
+\begin{center}\small
+\begin{tabular}{@{}r@{\quad}c@{\qquad}c@{}}
+\toprule
+Row & $A$ for $(d,n)=(5,15)$ & $B$ for $(d,n)=(3,17)$\\\midrule
+\ttfamily 0 & \ttfamily 011100010100000 & \ttfamily 00100010010000000\\
+1 & \ttfamily 100001100001010 & \ttfamily 00000000001110000\\
+2 & \ttfamily 100110000110000 & \ttfamily 10000101000000000\\
+3 & \ttfamily 101110000000100 & \ttfamily 00010001100000000\\
+4 & \ttfamily 001100000011010 & \ttfamily 00000001100000010\\
+5 & \ttfamily 010000010101001 & \ttfamily 00100000000000101\\
+6 & \ttfamily 010000111000100 & \ttfamily 10000000001000100\\
+7 & \ttfamily 100001100000101 & \ttfamily 00111000000000000\\
+8 & \ttfamily 000000101111000 & \ttfamily 00011000000000001\\
+9 & \ttfamily 101001001000001 & \ttfamily 10000000010000010\\
+10 & \ttfamily 001010001010100 & \ttfamily 01000010000010000\\
+11 & \ttfamily 010011001000010 & \ttfamily 01000000000011000\\
+12 & \ttfamily 000100110010010 & \ttfamily 01000000001100000\\
+13 & \ttfamily 010010000001101 & \ttfamily 00000000000100110\\
+14 & \ttfamily 000001010100011 & \ttfamily 00000110000001000\\
+15 & \ttfamily  & \ttfamily 00001000010001000\\
+16 & \ttfamily  & \ttfamily 00000100100000001\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{The actual length-two blocks}
+Write $M_e$ for $M$ with both entries at the off-diagonal edge $e$ negated, and $D_M$ for the diagonal part of $M$. The character at one always gives $M$. The table concerns the second character at $-1$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Edge $e$ & Second block & Determinant & Total nullity\\\midrule
+$(0,1)$ & $-A_e$ & 0 & 2\\
+$(0,2)$ & $-A_e$ & 64 & 1\\
+$(2,7)$ & $B_e-2D_B$ & 0 & 2\\
+$(2,7)$ & $-B_e$ & $-4$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first pair of rows changes only the edge. The second pair changes only the common shift. In particular the coefficient in the edge lemma can vanish, and omitting the common off-diagonal half-turn can introduce a second null direction. A rational check of these rows is in \texttt{audit/challenge/negative.py}.
+\newpage
+\hd{B. Checks and questions for reviewers}
+This supplement records internal checks of the proposed proof. The proof inputs and the six core tests on page 12 are unchanged. The supplementary scripts are separate implementations using the same definitions and, for positive instances, the same data. The diagnostic script cited on page 13 also tests the original verifiers on corrupted inputs.
+\sub{1. Which phases are allowed?}
+An alternative determinant expansion in \texttt{audit/spectral} tests 53,084 off-diagonal pairs in 185 binary quotients. Exactly 113 pairs in 31 matrices fail, but each quotient has a working pair. Direct integer cofactor calculations check 263 lifts and 106 simultaneous expansions. These include 105 with an edge reversed by a half-turn. Does the proof on pages 2--3 and 11 cover every character and every such incidence?
+\sub{2. Are the hypotheses inherited?}
+The second implementation in \texttt{audit/induction} follows the 74,060 starting cases on page 8 through 83,364 distinct parameter pairs and 303,539 dependencies counted with multiplicity. Maximum depth is 12. Every branch reaches an available seed. Could a path exchange lose a required pair, or could rounding invalidate a local hypothesis on pages 7--8?
+\sub{3. Do the rank tests certify the inputs?}
+For each of 5,122 matrices $A$ with a checked full vector $v$ satisfying $Av=0$, let $w$ be the vector of signs of $v$, $G=A+ww^{\mathsf T}$ and $S=2^{20}$. The check in \texttt{audit/positive} proposes an integer $X$ by rounding an approximate $SG^{-1}$ and then checks in bounded integer arithmetic
+\[
+ \max_i\sum_j |(GX-SI)_{ij}|\le 1642<S
+\]
+for the reference run. Only the strict bound by $S$ matters. A vector killed by $GX$ would violate that bound at a coordinate of greatest modulus. Thus $G$ is invertible and $A$ has nullity one. This argument uses no modular reduction. Can the inputs be verified using a further implementation?
+\sub{4. Is the exclusion exhaustive?}
+A third enumeration in \texttt{audit/cubic} begins at a shortest cycle and builds distance layers. It checks 2,188,054 records by fraction-free elimination and reproduces all 41,301 classes. Weighting by the rooted cycles and tied child orders gives the same labelled count as a separate degree-sequence recurrence. For an external check, generate connected simple cubic graphs on 18 vertices from an unrelated source and tabulate the nullity and support of $I+B$ over $\Q$. In particular, is a support above 16 possible at nullity one? A standalone reader for external graph6 files is included in \texttt{review/read18.py}.
+\par\small\textit{Scope.} The published lists on page 11 are cited inputs. Their original searches have not been independently repeated here. No external referee report has yet been obtained.
+\end{document}
