@@ -1,10 +1,14 @@
-# Sharp cycle thresholds for regular nut graphs
+# Sharp orbit thresholds for regular nut graphs
 
-**Sacha Lamsika** · Research draft v2 · 27 December 2026
+**Sacha Lamsika · Research draft v12 · 28 December 2026**
 
-**Status — Awaiting independent mathematical validation.** This proposed computer-assisted proof has undergone internal checks only. The proof search, drafting and verification involved substantial AI assistance. The work has not been peer reviewed or formally verified in Lean. No priority claim is made.
+[English review guide](v12/REVIEW.md) · [Formal statement](v12/Essai_Lean/statements/nut-threshold-local.lean) · [Complete Lean archive](v12/Left_to_Solve_Seuils_v12.zip?raw=true) · [French summary](v12/Seuils_graphes_nut_v12.pdf)
 
-[Read the 14-page manuscript](Probleme_17_Thresholds_review_v2.pdf) · [Download all certificates, source code and checks](Probleme_17_Review_package_v2.zip?raw=true) · [LaTeX source](Thresholds.tex)
+**Awaiting independent review.** Version 12 adds a Lean 4 formalization of the sharp orbit thresholds. The 27 reductions and 68 proofs passed the Left to Solve checker locally with a test identifier. The [catalogue proposal](https://github.com/lefttosolve2/open-math-agents/pull/396508) is separate from the verification of the proof. No official verdict, independent endorsement or priority is claimed. The research, formalization and drafting involved substantial AI assistance.
+
+See [version 12](v12/README.md) for the proof structure, review questions and instructions to reproduce the checks. The original v2 manuscript remains available for the mathematical argument.
+
+[Manuscript v2 (14 pages)](Probleme_17_Thresholds_review_v2.pdf) · [Certificates and code v2](Probleme_17_Review_package_v2.zip?raw=true) · [LaTeX source v2](Thresholds.tex)
 
 ## The open question
 
@@ -22,9 +26,9 @@ Define $T(d)$ as the least positive integer $L$ such that, for every $n\ge L$ an
 
 The full classification below the thresholds remains outside this result. In particular, the draft leaves [Conjecture 16 on cubic nut graphs with eight equal orbits](https://lefttosolve.com/chemistry/p/cubic-eight-circulant-nut-graph) unresolved.
 
-## Independent review and reproduction
+## Earlier manuscript and reproduction (v2)
 
-Questions for reviewers appear on pages 13–14 and in `review/Questions.md` inside the ZIP. Comments pointing to a specific gap, a counterexample, an independent calculation or an earlier reference are welcome.
+Questions for reviewers appear on pages 13–14 and in `review/Questions.md` inside the v2 ZIP. Comments pointing to a specific gap, a counterexample, an independent calculation or an earlier reference are welcome.
 
 Verify the files from the repository root, then inspect the sources before running them. The archive contains its own README, manifest, scripts, reference logs, and positive and negative checks.
 

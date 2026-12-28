@@ -1,0 +1,195 @@
+import OMAReductions.R_nut_threshold_local_R2
+import OMAReductions.R_nut_threshold_local_R2_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H2_R2
+import OMAReductions.R_nut_threshold_local_R2_H3_R2
+import OMAReductions.R_nut_threshold_local_R2_H4_R1
+import OMAReductions.R_nut_threshold_local_R2_H1_R1_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H2_R2_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H3_R2_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1
+import OMAReductions.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1
+import OMAReductions.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1
+
+-- INSERT GUARD
+
+theorem Audit.regular : OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2.H1 :=
+  fun h1 h2 h3 h4 h5 h6 =>
+    (OMA.R_nut_threshold_local_R2_H1_R1.main (OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.main h1 h2 h3 h4) h5 h6)
+#oma_guard reduction Audit.regular OMA.R_nut_threshold_local_R2.H1 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H1_R1.H2 OMA.R_nut_threshold_local_R2_H1_R1.H3
+#print axioms Audit.regular
+
+theorem Audit.sixteen : OMA.R_nut_threshold_local_R2_H2_R2.H1 →
+    OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H2_R2.H3 →
+    OMA.R_nut_threshold_local_R2.H2 :=
+  fun h1 h2 h3 h4 =>
+    (OMA.R_nut_threshold_local_R2_H2_R2.main h1 (OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.main h2 h3) h4)
+#oma_guard reduction Audit.sixteen OMA.R_nut_threshold_local_R2.H2 OMA.R_nut_threshold_local_R2_H2_R2.H1 OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H1 OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H2 OMA.R_nut_threshold_local_R2_H2_R2.H3
+#print axioms Audit.sixteen
+
+theorem Audit.thirteen : OMA.R_nut_threshold_local_R2_H3_R2.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H3_R2.H3 →
+    OMA.R_nut_threshold_local_R2.H3 :=
+  fun h1 h2 h3 h4 h5 h6 h7 =>
+    (OMA.R_nut_threshold_local_R2_H3_R2.main h1 (OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.main h2 (OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.main h3 h4 h5 h6)) h7)
+#oma_guard reduction Audit.thirteen OMA.R_nut_threshold_local_R2.H3 OMA.R_nut_threshold_local_R2_H3_R2.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H3_R2.H3
+#print axioms Audit.thirteen
+
+theorem Audit.diagonal : OMA.R_nut_threshold_local_R2_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H4 →
+    OMA.R_nut_threshold_local_R2.H4 :=
+  fun h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 =>
+    (OMA.R_nut_threshold_local_R2_H4_R1.main h1 (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.main h2 (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.main h3 h4 h5 h6) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.main h7 h8 h9 h10) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.main h11 h12 h13 h14) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.main h15 h16 h17 h18)) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.main h19 h20 h21 h22) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.main h23 h24 h25 h26) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.main h27 h28 h29 h30) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.main h31 h32 h33 h34)))) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.main h35 (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.main h36 h37 h38 h39) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.main h40 h41 h42 h43) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.main h44 h45 h46 h47) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.main h48 h49 h50 h51))))
+#oma_guard reduction Audit.diagonal OMA.R_nut_threshold_local_R2.H4 OMA.R_nut_threshold_local_R2_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H4
+#print axioms Audit.diagonal
+
+theorem Audit.chain : OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H2_R2.H1 →
+    OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H2_R2.H3 →
+    OMA.R_nut_threshold_local_R2_H3_R2.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H3_R2.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H4 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H1 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H2 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H3 →
+    OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H4 →
+    type_of% @OMA.S_nut_threshold_local.main :=
+  fun h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31 h32 h33 h34 h35 h36 h37 h38 h39 h40 h41 h42 h43 h44 h45 h46 h47 h48 h49 h50 h51 h52 h53 h54 h55 h56 h57 h58 h59 h60 h61 h62 h63 h64 h65 h66 h67 h68 =>
+    (OMA.R_nut_threshold_local_R2.main (OMA.R_nut_threshold_local_R2_H1_R1.main (OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.main h1 h2 h3 h4) h5 h6) (OMA.R_nut_threshold_local_R2_H2_R2.main h7 (OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.main h8 h9) h10) (OMA.R_nut_threshold_local_R2_H3_R2.main h11 (OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.main h12 (OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.main h13 h14 h15 h16)) h17) (OMA.R_nut_threshold_local_R2_H4_R1.main h18 (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.main h19 (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.main h20 h21 h22 h23) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.main h24 h25 h26 h27) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.main h28 h29 h30 h31) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.main h32 h33 h34 h35)) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.main h36 h37 h38 h39) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.main h40 h41 h42 h43) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.main h44 h45 h46 h47) (OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.main h48 h49 h50 h51)))) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.main h52 (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1.main (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.main h53 h54 h55 h56) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.main h57 h58 h59 h60) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.main h61 h62 h63 h64) (OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.main h65 h66 h67 h68)))))
+#oma_guard reduction Audit.chain @OMA.S_nut_threshold_local.main OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H1_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H1_R1.H2 OMA.R_nut_threshold_local_R2_H1_R1.H3 OMA.R_nut_threshold_local_R2_H2_R2.H1 OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H1 OMA.R_nut_threshold_local_R2_H2_R2_H2_R1.H2 OMA.R_nut_threshold_local_R2_H2_R2.H3 OMA.R_nut_threshold_local_R2_H3_R2.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H3_R2_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H3_R2.H3 OMA.R_nut_threshold_local_R2_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H1_R1_H4_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H2_R1_H2_R1_H2_R1_H4_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H1_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H2_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H3_R1.H4 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H1 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H2 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H3 OMA.R_nut_threshold_local_R2_H4_R1_H3_R1_H2_R1_H4_R1.H4
+#print axioms Audit.chain
